@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>وكالة Chanel · اشحن هيا شات</title>
+  <style>
+    :root{
+      --bg1: #7b2ff7;
+      --bg2: #ff7eb3;
+      --card: rgba(255,255,255,0.10);
+      --glass: rgba(255,255,255,0.08);
+      --accent: #ffd166;
+    }
+    *{box-sizing:border-box}
+    body,html{
+      height:100%;
+      margin:0;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background: linear-gradient(135deg,var(--bg1),var(--bg2));
+      color:#fff;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    /* Full-screen centered layout */
+    .wrap{
+      min-height:100%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:32px;
+    }
+
+    .card{
+      width:100%;
+      max-width:980px;
+      border-radius:16px;
+      padding:22px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+      backdrop-filter: blur(6px);
+      display:grid;
+      grid-template-columns: 380px 1fr;
+      gap:20px;
+      align-items:start;
+    }
+
+    /* header */
+    .header{
+      grid-column:1/-1;
+      display:flex;
+      align-items:center;
+      gap:14px;
+      margin-bottom:6px;
+    }
+    .logo-wrap{
+      width:74px;height:74px;border-radius:14px;
+      background:var(--glass);display:flex;align-items:center;justify-content:center;
+      overflow:hidden;border:1px solid rgba(255,255,255,0.06);
+    }
+    .logo-wrap img{width:68px;height:68px;object-fit:contain;display:block}
+
+    .title{
+      font-size:20px;font-weight:700;line-height:1;
+    }
+    .subtitle{font-size:13px;opacity:0.9;margin-top:4px;color:rgba(255,255,255,0.9)}
+
+    /* left column: app image + coins */
+    .left{
+      padding:12px;
+      border-radius:12px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      min-height:360px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:12px;
+    }
+    /* Circular app image */
+    .app-img{
+      width:180px;height:180px;border-radius:50%;background:linear-gradient(135deg,#ffb199,#ffecd2);
+      display:flex;align-items:center;justify-content:center;overflow:hidden;border:4px solid rgba(255,255,255,0.08);
+      box-shadow:0 8px 30px rgba(0,0,0,0.25);
+    }
+    .app-img img{width:170px;height:170px;object-fit:cover;display:block;border-radius:50%}
+
+    .coins-grid{
+      width:100%;
+      display:grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap:10px;
+      margin-top:6px;
+    }
+    .coin-btn{
+      background: linear-gradient(90deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+      border:1px solid rgba(255,255,255,0.05);
+      padding:12px;border-radius:10px;text-align:center;font-weight:700;
+      cursor:pointer;transition:transform .12s ease, box-shadow .12s ease;
+      font-size:16px;
+    }
+    .coin-btn:hover{transform:translateY(-4px);box-shadow:0 8px 18px rgba(0,0,0,0.25)}
+    .coin-btn.active{outline:3px solid rgba(255,255,255,0.06);box-shadow:0 10px 30px rgba(0,0,0,0.28)}
+
+    /* right column: form */
+    .form{
+      padding:12px;
+      border-radius:12px;
+    }
+    label{display:block;text-align:right;font-size:14px;margin:8px 0 6px 0;color:rgba(255,255,255,0.95)}
+    input[type="text"], input[type="number"], select{
+      width:100%;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);
+      background:rgba(0,0,0,0.12);color:#fff;font-size:15px;
+    }
+    .row{display:flex;gap:10px;align-items:center}
+    .small{flex:1}
+    .send-row{margin-top:14px;display:flex;gap:10px;align-items:center}
+
+    .primary-btn{
+      flex:1;padding:12px;border-radius:12px;background:linear-gradient(90deg,#ffd166,#ff7eb3);border:none;color:#222;font-weight:800;cursor:pointer;font-size:16px;
+      box-shadow:0 8px 20px rgba(0,0,0,0.25);
+    }
+
+    .muted{font-size:13px;opacity:0.9;color:rgba(255,255,255,0.9)}
+
+    .footer-note{grid-column:1/-1;margin-top:8px;text-align:center;font-weight:600;color:rgba(255,255,255,0.88)}
+
+    /* responsive */
+    @media (max-width:880px){
+      .card{grid-template-columns:1fr; padding:16px}
+      .left{order:2}
+      .form{order:1}
+      .coins-grid{grid-template-columns:repeat(3,1fr)}
+    }
+    @media (max-width:480px){
+      .coins-grid{grid-template-columns:repeat(2,1fr)}
+      .logo-wrap{width:60px;height:60px}
+      .title{font-size:18px}
+      .app-img{width:140px;height:140px}
+      .app-img img{width:130px;height:130px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card" role="application" aria-label="وكالة شانيل لشحن هيا شات">
+      <div class="header">
+        <div class="logo-wrap" title="شعار التطبيق">
+          <!-- ضع ملف الشعار باسم logo.png في نفس المجلد أو غيّر المسار -->
+          <img id="topLogo" src="logo.png" alt="شعار التطبيق">
+        </div>
+        <div>
+          <div class="title">وكالة Chanel · اشحن هيا شات</div>
+          <div class="subtitle">الوكيل الرسمي لشحن كونز هيا شات — استقبال الدفع لجميع الدول</div>
+        </div>
+      </div>
+
+      <div class="left" aria-hidden="false">
+        <div class="app-img" title="صورة التطبيق">
+          <!-- استخدم اسم الملف logo.png أو غيّره إلى اسم صورة التطبيق المرسلة -->
+          <img id="appImage" src="logo.png" alt="صورة التطبيق">
+        </div>
+
+        <div style="width:100%;text-align:right;font-weight:800;margin-top:6px">اختر عدد الكونزات</div>
+        <div class="coins-grid" id="coinsGrid" role="list">
+          <!-- أزرار الكونزات ستُضاف هنا عبر جافاسكربت -->
+        </div>
+
+        <div style="width:100%;text-align:center;margin-top:8px;font-size:13px;color:rgba(255,255,255,0.9)">
+          سريع • آمن • خدمة عملاء 24/7
+        </div>
+      </div>
+
+      <div class="form">
+        <label for="userId">أدخل الـ ID الخاص بك</label>
+        <input id="userId" type="text" placeholder="ID المستخدم">
+
+        <label for="selectedCoins">الكمية المحددة</label>
+        <input id="selectedCoins" type="text" readonly value="0 كونز">
+
+        <label for="countrySearch">اختر الدولة</label>
+        <input id="countrySearch" type="text" placeholder="ابحث عن الدولة..." onkeyup="filterCountries()">
+
+        <label for="countrySelect">الدولة</label>
+        <select id="countrySelect" size="6" onchange="updatePayments()"></select>
+
+        <label for="paymentSelect">طريقة الدفع</label>
+        <select id="paymentSelect"></select>
+
+        <div class="send-row">
+          <button class="primary-btn" onclick="sendToTelegram()">🚀 إرسال الطلب عبر التلكرام</button>
+        </div>
+
+        <div style="margin-top:10px" class="muted">
+          نستقبل جميع وسائل الدفع. عند اختيار الدولة ستظهر لك أشهر 3 طرق متاحة.
+        </div>
+      </div>
+
+      <div class="footer-note">🔰 وكيل شحن معتمد · خدمة احترافية · أسعار منافسة 🔰</div>
+    </div>
+  </div>
+
+  <script>
+    // قائمة الكونزات المطلوبة (مرتبة وجميلة)
+    const coinsList = [
+      5000,10000,15000,20000,30000,40000,50000,100000,200000,500000,1000000
+    ];
+
+    const coinsGrid = document.getElementById('coinsGrid');
+    const selectedCoinsInput = document.getElementById('selectedCoins');
+    let activeBtn = null;
+
+    function formatNumber(n){
+      return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    }
+
+    function buildCoins(){
+      coinsList.forEach(n => {
+        const b = document.createElement('button');
+        b.className = 'coin-btn';
+        b.textContent = formatNumber(n) + ' كونز';
+        b.dataset.value = n;
+        b.onclick = () => {
+          if(activeBtn) activeBtn.classList.remove('active');
+          b.classList.add('active');
+          activeBtn = b;
+          selectedCoinsInput.value = formatNumber(n) + ' كونز';
+        };
+        coinsGrid.appendChild(b);
+      });
+      // default select first
+      const first = coinsGrid.querySelector('button');
+      if(first) { first.click(); }
+    }
+    buildCoins();
+
+    // country -> payments map (موجودة من ملف سابق)؛ أضفت بعض الدول الشهيرة
+    const countryPayments = {
+      "🇮🇶 العراق - Iraq": ["زين كاش","آسيا حوالة","ماستر كارد"],
+      "🇸🇦 السعودية - Saudi Arabia": ["مدى","فيزا","تحويل بنكي"],
+      "🇪🇬 مصر - Egypt": ["فودافون كاش","بايبال","تحويل بنكي"],
+      "🇦🇪 الإمارات - UAE": ["تحويل بنكي","بايبال","فيزا"],
+      "🇶🇦 قطر - Qatar": ["تحويل بنكي","بايبال","فيزا"],
+      "🇰🇼 الكويت - Kuwait": ["كي نت","فيزا","تحويل بنكي"],
+      "🇧🇭 البحرين - Bahrain": ["فيزا","بايبال","تحويل بنكي"],
+      "🇱🇧 لبنان - Lebanon": ["OMT","ويسترن يونيون","تحويل بنكي"],
+      "🇯🇴 الأردن - Jordan": ["eFAWATEERcom","بايبال","تحويل بنكي"],
+      "🇲🇦 المغرب - Morocco": ["إنوي كاش","بايبال","تحويل بنكي"],
+      "🇩🇿 الجزائر - Algeria": ["بريد موب","بايبال","تحويل بنكي"],
+      "🇹🇳 تونس - Tunisia": ["ديجيتال كاش","بايبال","تحويل بنكي"],
+      "🇹🇷 تركيا - Turkey": ["بابارا","تحويل بنكي","فيزا"],
+      "🇺🇸 الولايات المتحدة - USA": ["بايبال","فيزا","ماستر كارد"],
+      "🇬🇧 بريطانيا - UK": ["بايبال","فيزا","ماستر كارد"],
+      "🇫🇷 فرنسا - France": ["بايبال","فيزا","ماستر كارد"],
+      "🇩🇪 ألمانيا - Germany": ["بايبال","ماستر كارد","تحويل بنكي"],
+      "🇨🇦 كندا - Canada": ["بايبال","فيزا","ماستر كارد"],
+      "🇮🇳 الهند - India": ["UPI","بايبال","فيزا"],
+      "🇯🇵 اليابان - Japan": ["بايبال","فيزا","ماستر كارد"],
+      "🇨🇳 الصين - China": ["Alipay","WeChat Pay","فيزا"],
+      "🇦🇺 أستراليا - Australia": ["بايبال","فيزا","ماستر كارد"],
+      "🇧🇷 البرازيل - Brazil": ["Pix","بايبال","فيزا"],
+      "🇿🇦 جنوب أفريقيا - South Africa": ["PayFast","فيزا","تحويل بنكي"]
+    };
+
+    const countrySelect = document.getElementById('countrySelect');
+    const paymentSelect = document.getElementById('paymentSelect');
+    const countrySearch = document.getElementById('countrySearch');
+
+    function populateCountries(){
+      countrySelect.innerHTML = '';
+      Object.keys(countryPayments).forEach(c => {
+        const opt = document.createElement('option');
+        opt.value = c; opt.textContent = c;
+        countrySelect.appendChild(opt);
+      });
+      // select first by default
+      if(countrySelect.options.length) countrySelect.selectedIndex = 0;
+      updatePayments();
+    }
+    populateCountries();
+
+    function filterCountries(){
+      const q = countrySearch.value.trim().toLowerCase();
+      countrySelect.innerHTML = '';
+      Object.keys(countryPayments).filter(c => c.toLowerCase().includes(q)).forEach(c => {
+        const opt = document.createElement('option');
+        opt.value = c; opt.textContent = c;
+        countrySelect.appendChild(opt);
+      });
+      if(countrySelect.options.length) countrySelect.selectedIndex = 0;
+      updatePayments();
+    }
+
+    function updatePayments(){
+      const key = countrySelect.value;
+      paymentSelect.innerHTML = '';
+      if(countryPayments[key]){
+        countryPayments[key].forEach(p => {
+          const opt = document.createElement('option');
+          opt.value = p; opt.textContent = p;
+          paymentSelect.appendChild(opt);
+        });
+      }
+    }
+
+    function sendToTelegram(){
+      const userId = document.getElementById('userId').value.trim();
+      const coins = selectedCoinsInput.value;
+      const country = countrySelect.value;
+      const payment = paymentSelect.value;
+
+      if(!userId){
+        alert('⚠️ الرجاء إدخال الـ ID الخاص بك');
+        return;
+      }
+      if(!coins || coins === '0 كونز'){
+        alert('⚠️ الرجاء اختيار كمية الكونزات');
+        return;
+      }
+
+      const message = encodeURIComponent(
+        `طلب شحن هيا شات\n`+
+        `🆔 ID: ${userId}\n`+
+        `💎 الكمية: ${coins}\n`+
+        `🌍 الدولة: ${country}\n`+
+        `💰 طريقة الدفع: ${payment}\n\n`+
+        `الوكيل: وكالة Chanel`
+      );
+
+      // T1: يفتح محادثة مع حساب التلغرام - تم اختيار T1
+      const telegramUser = "HaSsSaN123";
+
+      const link = `https://t.me/${telegramUser}?text=${message}`;
+      window.open(link, '_blank');
+    }
+
+    // accessibility: allow Enter to send when focused on ID
+    document.getElementById('userId').addEventListener('keydown', function(e){
+      if(e.key === 'Enter') sendToTelegram();
+    });
+
+  </script>
+</body>
+</html>
